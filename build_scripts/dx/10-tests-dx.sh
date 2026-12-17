@@ -1,7 +1,5 @@
 #!/usr/bin/bash
 
-echo "::group:: ===$(basename "$0")==="
-
 set -eoux pipefail
 
 IMPORTANT_PACKAGES_DX=(
@@ -33,5 +31,3 @@ for unit in "${IMPORTANT_UNITS[@]}"; do
     exit 1
   fi
 done
-
-echo "::endgroup::"

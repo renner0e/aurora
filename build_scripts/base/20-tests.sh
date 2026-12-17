@@ -1,7 +1,5 @@
 #!/usr/bin/bash
 
-echo "::group:: ===$(basename "$0")==="
-
 set -eoux pipefail
 
 # We need to have the ublue-os signing keys on the image!
@@ -207,5 +205,3 @@ fi
 /ctx/build_scripts/shared/validate-repos.sh
 
 uupd config-dump
-
-echo "::endgroup::"

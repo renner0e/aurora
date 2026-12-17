@@ -1,7 +1,5 @@
 #!/usr/bin/bash
 
-echo "::group:: ===$(basename "$0")==="
-
 set -ouex pipefail
 
 dnf makecache --refresh
@@ -215,6 +213,7 @@ dnf do -y \
 EXCLUDED_PACKAGES=(
   akonadi-server{,-mysql}
   firewall-config
+  kaccounts-fedora
   kcharselect
   khelpcenter
   krfb{,-libs}
@@ -256,5 +255,3 @@ fi
 
 # Keep *-logos in RPM DB for downstream package installations
 rpm --erase --nodeps --nodb generic-logos
-
-echo "::endgroup::"

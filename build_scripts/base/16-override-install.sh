@@ -1,7 +1,5 @@
 #!/usr/bin/bash
 
-echo "::group:: ===$(basename "$0")==="
-
 set -eoux pipefail
 
 # Copy Files to Container
@@ -58,5 +56,3 @@ for file in htop nvtop; do
     desktop-file-edit --set-key=Hidden --set-value=true /usr/share/applications/${file}.desktop
   fi
 done
-
-echo "::endgroup::"

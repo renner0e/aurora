@@ -1,7 +1,5 @@
 #!/usr/bin/bash
 
-echo "::group:: ===$(basename "$0")==="
-
 set -ouex pipefail
 
 KERNEL_VERSION=$(rpm -q --queryformat="%{evr}.%{arch}" kernel-core)
@@ -29,5 +27,3 @@ chmod 0600 "${INITRAMFS}"
 
 # for debugging
 sha256sum "${INITRAMFS}"
-
-echo "::endgroup::"

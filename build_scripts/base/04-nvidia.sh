@@ -1,7 +1,5 @@
 #!/usr/bin/bash
 
-echo "::group:: ===$(basename "$0")==="
-
 set -eoux pipefail
 
 IMAGE_NAME="${BASE_IMAGE_NAME}" AKMODNV_PATH="/tmp/rpms/nvidia" MULTILIB=0 /tmp/rpms/nvidia/ublue-os/nvidia-install.sh
@@ -15,5 +13,3 @@ cat >> /usr/lib/systemd/system-preset/89-aurora-nvidia.preset << 'EOF'
 # https://github.com/flatpak/flatpak/issues/3907
 enable ublue-nvidia-flatpak-runtime-sync.service
 EOF
-
-echo "::endgroup::"
